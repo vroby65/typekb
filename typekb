@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+TMP="$(mktemp)"
+trap 'rm -f "$TMP"' EXIT
+
+if [[ $# -gt 0 ]]; then
+  printf '%s' "$*" > "$TMP"
+else
+  cat > "$TMP"
+fi
+
+echo "Click the target field. Typing in 10 seconds..."
+sleep 10
+
+xdotool type --clearmodifiers --file "$TMP"
